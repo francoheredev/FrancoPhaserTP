@@ -1,6 +1,7 @@
 import Game from "./scenes/Game.js";
+import Victory from "./scenes/Victory.js";
+import GameOver from "./scenes/GameOver.js";
 
-// Create a new Phaser config object
 const config = {
   type: Phaser.AUTO,
   width: 800,
@@ -19,8 +20,7 @@ const config = {
     },
   },
 
-  scene: [Game],
+  scene: [Game, Victory, GameOver],
 };
 
-// Create a new Phaser game instance
 window.game = new Phaser.Game(config);

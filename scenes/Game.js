@@ -81,7 +81,7 @@ export default class Game extends Phaser.Scene {
     );
     this.timerText.setDepth(1000);
     this.lives = 3;
-
+    this.destroyedCandies = 0;
     this.livesText = this.add.text(
       16,
       120,
@@ -413,26 +413,22 @@ export default class Game extends Phaser.Scene {
 
         if (candy.hits <= 0) {
           candy.targetedBy = null;
+
+          this.destroyedCandies++;
+
           candy.destroy();
         }
       }
     });
   }
-    nextWave() {
+  nextWave() {
     this.wave++;
 
     if (this.wave > 3) {
-      this.physics.pause();
-
-      this.add.text(
-        this.cameras.main.centerX,
-        this.cameras.main.centerY,
-        "¡GANASTE!",
-        {
-          fontSize: "64px",
-          color: "#00ff00",
-        }
-      ).setOrigin(0.5);
+      this.scene.start("victory", {
+        candiesDestroyed: this.destroyedCandies,
+        livesRemaining: this.lives,
+      });
 
       return;
     }
@@ -455,28 +451,11 @@ export default class Game extends Phaser.Scene {
         break;
     }
   }
-    gameOver() {
-    this.physics.pause();
 
-    this.player.body.setVelocity(0);
-
-    this.add.rectangle(
-      this.cameras.main.centerX,
-      this.cameras.main.centerY,
-      500,
-      250,
-      0x000000,
-      0.8
-    );
-
-    this.add.text(
-      this.cameras.main.centerX,
-      this.cameras.main.centerY,
-      "GAME OVER",
-      {
-        fontSize: "64px",
-        color: "#ff0000",
-      }
-    ).setOrigin(0.5);
+  gameOver() {
+    this.scene.start("gameOver", {
+      candiesDestroyed: this.destroyedCandies,
+      livesRemaining: this.lives,
+    });
   }
 }
